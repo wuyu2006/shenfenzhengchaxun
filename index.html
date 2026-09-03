@@ -139,7 +139,7 @@
                 <div class="bg-white rounded-xl shadow-card p-6 md:p-8 mb-8 glass-effect">
                     <div class="text-center mb-6">
                         <h2 class="text-2xl md:text-3xl font-bold text-gray-800 mb-2">身份证归属地查询</h2>
-                        <p class="text-neutral">输入身份证号码前4位或前6位，查询对应的地区信息</p>
+                        <p class="text-neutral">输入身份证号码前1-6位数字，查询对应的地区信息</p>
                     </div>
                     
                     <form id="searchForm" class="mb-6">
@@ -155,13 +155,13 @@
                                         type="text" 
                                         id="idCardInput" 
                                         class="w-full pl-10 pr-4 py-3 border border-gray-300 rounded-lg input-focus"
-                                        placeholder="请输入身份证前4位或前6位数字" 
+                                        placeholder="请输入身份证前1-6位数字" 
                                         maxlength="6"
-                                        pattern="\d{4,6}"
+                                        pattern="\d{1,6}"
                                         required
                                     >
                                 </div>
-                                <p id="inputHint" class="mt-1 text-xs text-neutral">支持输入前4位或前6位数字</p>
+                                <p id="inputHint" class="mt-1 text-xs text-neutral">支持输入前1-6位数字</p>
                                 <p id="dataLoadHint" class="mt-1 text-xs text-warning hidden">数据加载中，请稍后再查询...</p>
                                 <p id="dataLoadError" class="mt-1 text-xs text-error hidden">数据加载失败，请刷新页面重试</p>
                             </div>
@@ -184,9 +184,9 @@
                             <i class="fa fa-lightbulb-o text-warning mr-2"></i> 使用说明
                         </h3>
                         <ul class="text-sm text-neutral space-y-1 list-disc list-inside">
-                            <li>支持输入身份证号码前4位或前6位数字</li>
-                            <li>输入前4位时，将显示所有匹配的地区列表</li>
-                            <li>输入前6位时，将显示具体的地区信息</li>
+                            <li>支持输入身份证号码前1-6位数字</li>
+                            <li>输入1-5位时，将显示所有匹配的地区列表</li>
+                            <li>输入6位时，若精确匹配将显示具体地区，否则显示匹配列表</li>
                             <li>查询结果仅供参考，具体以官方数据为准</li>
                         </ul>
                     </div>
@@ -253,7 +253,7 @@
                 <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
                     <div>
                         <h3 class="text-lg font-semibold mb-4">关于本工具</h3>
-                        <p class="text-gray-400 text-sm">身份证归属地查询工具可以帮助您快速查询身份证号码前缀对应的地区信息，支持前4位和前6位查询。</p>
+                        <p class="text-gray-400 text-sm">身份证归属地查询工具可以帮助您快速查询身份证号码前缀对应的地区信息，支持前1-6位查询。</p>
                     </div>
                     <div id="about">
                         <h3 class="text-lg font-semibold mb-4">使用指南</h3>
@@ -366,7 +366,6 @@
                 parseAreaData(areaDataText);
 
                 // 构建4位前缀索引，提高查询效率
-                buildPrefixIndex();
 
                 // 数据加载成功：隐藏加载提示，启用查询按钮
                 dataLoadHint.classList.add('hidden');
@@ -433,20 +432,15 @@
             this.value = this.value.replace(/\D/g, '');
             
             // 根据输入长度显示不同提示
-            if (this.value.length === 0) {
-                inputHint.textContent = '支持输入前4位或前6位数字';
+            const len = this.value.length;
+            if (len === 0) {
+                inputHint.textContent = '支持输入前1-6位数字';
                 inputHint.className = 'mt-1 text-xs text-neutral';
-            } else if (this.value.length < 4) {
-                inputHint.textContent = '请至少输入4位数字';
-                inputHint.className = 'mt-1 text-xs text-warning';
-            } else if (this.value.length === 4) {
-                inputHint.textContent = '已输入4位，可以查询省份和城市';
+            } else if (len < 6) {
+                inputHint.textContent = `已输入${len}位，可查询以该前缀开头的所有地区`;
                 inputHint.className = 'mt-1 text-xs text-success';
-            } else if (this.value.length > 4 && this.value.length < 6) {
-                inputHint.textContent = '还可以输入更多位数以获取更精确的结果';
-                inputHint.className = 'mt-1 text-xs text-neutral';
-            } else if (this.value.length === 6) {
-                inputHint.textContent = '已输入6位，可以查询到具体区县';
+            } else {
+                inputHint.textContent = '已输入6位，将查询精确匹配或所有匹配地区';
                 inputHint.className = 'mt-1 text-xs text-success';
             }
         });
@@ -458,8 +452,8 @@
             const input = idCardInput.value.trim();
             
             // 验证输入长度
-            if (input.length < 4 || input.length > 6) {
-                alert('请输入身份证号码的前4位或前6位数字');
+            if (input.length < 1 || input.length > 6) {
+                alert('请输入身份证号码的前1-6位数字');
                 return;
             }
             
@@ -488,58 +482,32 @@
          * @param {string} prefix - 身份证前4位或前6位数字
          */
         function searchArea(prefix) {
-            // 输入6位：查找精确匹配结果
-            if (prefix.length === 6) {
-                const area = areaData[prefix];
-                if (area) {
-                    // 显示单一精确结果
-                    resultPrefix.textContent = prefix;
-                    resultRegion.textContent = area;
-                    singleResult.classList.remove('hidden');
-                    multipleResults.classList.add('hidden');
-                    noResultState.classList.add('hidden');
-                } else {
-                    // 6位无精确匹配，尝试用前4位查询所有相关结果
-                    const prefix4 = prefix.substring(0, 4);
-                    const matches = prefixIndex[prefix4] || [];
-                    
-                    if (matches.length > 0) {
-                        renderResultsList(matches);
-                        multipleResults.classList.remove('hidden');
-                        singleResult.classList.add('hidden');
-                        noResultState.classList.add('hidden');
-                    } else {
-                        // 无任何匹配结果
-                        noResultState.classList.remove('hidden');
-                        singleResult.classList.add('hidden');
-                        multipleResults.classList.add('hidden');
-                    }
+            // 通用前缀匹配：查找所有以输入前缀开头的6位代码
+            const matches = [];
+            for (const code in areaData) {
+                if (code.startsWith(prefix)) {
+                    matches.push({ code: code, area: areaData[code] });
                 }
-            } 
-            // 输入4位：查找所有相关的6位地区结果
-            else if (prefix.length === 4) {
-                const matches = prefixIndex[prefix] || [];
-                
-                if (matches.length > 0) {
-                    renderResultsList(matches);
-                    multipleResults.classList.remove('hidden');
-                    singleResult.classList.add('hidden');
-                    noResultState.classList.add('hidden');
-                } else {
-                    // 4位无匹配，尝试补充00为6位查询
-                    const area = areaData[prefix + '00'];
-                    if (area) {
-                        resultPrefix.textContent = prefix + '00';
-                        resultRegion.textContent = area;
-                        singleResult.classList.remove('hidden');
-                        multipleResults.classList.add('hidden');
-                        noResultState.classList.add('hidden');
-                    } else {
-                        noResultState.classList.remove('hidden');
-                        singleResult.classList.add('hidden');
-                        multipleResults.classList.add('hidden');
-                    }
-                }
+            }
+            
+            if (matches.length === 0) {
+                // 无任何匹配结果
+                noResultState.classList.remove('hidden');
+                singleResult.classList.add('hidden');
+                multipleResults.classList.add('hidden');
+            } else if (matches.length === 1 && matches[0].code === prefix) {
+                // 唯一且精确匹配（输入6位且存在）
+                resultPrefix.textContent = matches[0].code;
+                resultRegion.textContent = matches[0].area;
+                singleResult.classList.remove('hidden');
+                multipleResults.classList.add('hidden');
+                noResultState.classList.add('hidden');
+            } else {
+                // 多个匹配或非精确匹配，显示列表
+                renderResultsList(matches);
+                multipleResults.classList.remove('hidden');
+                singleResult.classList.add('hidden');
+                noResultState.classList.add('hidden');
             }
         }
 
