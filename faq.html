@@ -6,36 +6,189 @@
 <meta name="description" content="身份证归属地查询的常见问题：地址码含义、查询方式、数据范围与隐私说明。">
 <title>常见问题 · 身份证归属地查询</title>
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="style.css?v=20261209b">
+<style id="consent-style">
+  #consentGate{
+    position:fixed;
+    inset:0;
+    z-index:1000;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    padding:24px;
+    background:rgba(12,14,18,.56);
+    overscroll-behavior:none;
+  }
+  #consentGate .consent-dialog{
+    display:flex;
+    flex-direction:column;
+    width:100%;
+    max-width:560px;
+    max-height:calc(100vh - 48px);
+    background:#ffffff;
+    border-radius:16px;
+    overflow:hidden;
+    box-shadow:0 24px 64px rgba(16,24,40,.24);
+  }
+  #consentGate .consent-head{
+    padding:24px 24px 16px;
+    border-bottom:1px solid #e4e6e9;
+  }
+  #consentGate h2{
+    margin:0;
+    font-size:18px;
+    font-weight:600;
+    line-height:1.4;
+    color:#15181d;
+  }
+  #consentGate .consent-lead{
+    margin:8px 0 0;
+    font-size:13px;
+    line-height:1.7;
+    color:#5b616d;
+  }
+  #consentGate .consent-body{
+    padding:16px 24px;
+    overflow:auto;
+  }
+  #consentGate .consent-sub{
+    margin:0;
+    font-size:13px;
+    font-weight:600;
+    color:#15181d;
+  }
+  #consentGate .consent-list{
+    margin:8px 0 0;
+    padding:0;
+    list-style:none;
+    display:flex;
+    flex-direction:column;
+    gap:8px;
+  }
+  #consentGate .consent-list li{
+    position:relative;
+    padding-left:12px;
+    font-size:13px;
+    line-height:1.7;
+    color:#5b616d;
+  }
+  #consentGate .consent-list li::before{
+    content:"";
+    position:absolute;
+    left:0;
+    top:9px;
+    width:4px;
+    height:4px;
+    border-radius:6px;
+    background:#d3d6da;
+  }
+  #consentGate .consent-note{
+    margin:16px 0 0;
+    padding:12px;
+    background:#f7f8f9;
+    border-radius:10px;
+    font-size:12px;
+    line-height:1.7;
+    color:#5b616d;
+  }
+  #consentGate .consent-foot{
+    padding:16px 24px 24px;
+    border-top:1px solid #e4e6e9;
+    background:#ffffff;
+  }
+  #consentGate .consent-check{
+    display:flex;
+    align-items:flex-start;
+    gap:8px;
+    font-size:13px;
+    line-height:1.6;
+    color:#15181d;
+    cursor:pointer;
+  }
+  #consentGate .consent-check input{
+    width:16px;
+    height:16px;
+    margin:4px 0 0;
+    flex:none;
+    accent-color:#2563eb;
+    cursor:pointer;
+  }
+  #consentGate .consent-actions{ margin-top:16px; }
+  #consentGate .consent-btn{
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    width:100%;
+    height:44px;
+    padding:0 24px;
+    border:0;
+    border-radius:10px;
+    background:#15181d;
+    color:#ffffff;
+    font-family:inherit;
+    font-size:15px;
+    font-weight:500;
+    cursor:pointer;
+  }
+  #consentGate .consent-btn:hover{ background:#000000; }
+  #consentGate .consent-btn:disabled{
+    background:#eceef1;
+    color:#6e7480;
+    cursor:not-allowed;
+  }
+  #consentGate .consent-btn:focus-visible{
+    outline:2px solid #2563eb;
+    outline-offset:2px;
+  }
+  #consentGate .consent-foot-note{
+    margin:12px 0 0;
+    font-size:12px;
+    line-height:1.6;
+    color:#6e7480;
+    text-align:center;
+  }
+  @media (max-width:640px){
+    #consentGate{ padding:16px; }
+    #consentGate .consent-dialog{ max-height:calc(100vh - 32px); }
+    #consentGate .consent-head{ padding:16px; }
+    #consentGate .consent-body{ padding:12px 16px; }
+    #consentGate .consent-foot{ padding:16px; }
+  }
+</style>
 </head>
 <body>
 
 <div class="consent" id="consentGate" role="dialog" aria-modal="true" aria-labelledby="consentTitle" aria-describedby="consentLead">
   <div class="consent-dialog">
-    <h2 id="consentTitle">使用前告知</h2>
-    <p class="consent-lead" id="consentLead">本工具只依据公开的行政区划代码返回地区名称，不提供任何个人身份信息查询。继续使用前，请确认你已阅读并同意以下条款。</p>
-    <p class="consent-sub">禁止将本工具用于以下行为：</p>
-    <ul class="consent-list">
-      <li>开盒、人肉搜索，或收集、拼接、公开他人身份信息；</li>
-      <li>通过身份证号码反查、核验、定位、跟踪特定个人；</li>
-      <li>非法获取、出售或向他人提供公民个人信息；</li>
-      <li>冒用他人身份办理注册、认证、开户、签约等；</li>
-      <li>实施诈骗、骚扰、催收、营销等未经同意的联系；</li>
-      <li>伪造、变造身份证件或相关证明材料；</li>
-      <li>其他违反《个人信息保护法》《居民身份证法》《刑法》等法律法规的行为。</li>
-    </ul>
-    <p class="consent-note">本工具只能匹配 6 位地址码，无法查询姓名、住址、手机号等信息；任何声称可以“查全套”的说法均与本工具无关。</p>
-    <label class="consent-check">
-      <input type="checkbox" id="consentCheck">
-      <span>我已阅读并同意上述条款，承诺仅将本工具用于合法用途，不用于开盒或非法获取、解析他人信息。</span>
-    </label>
-    <div class="consent-actions">
-      <button class="btn btn-primary" type="button" id="consentBtn" disabled>同意并继续</button>
+    <div class="consent-head">
+      <h2 id="consentTitle">使用前告知</h2>
+      <p class="consent-lead" id="consentLead">本工具只依据公开的行政区划代码返回地区名称，不提供任何个人身份信息查询。继续使用前，请确认你已阅读并同意以下条款。</p>
     </div>
-    <p class="consent-foot">如不同意，请直接关闭本页面。</p>
+    <div class="consent-body">
+      <p class="consent-sub">禁止将本工具用于以下行为</p>
+      <ul class="consent-list">
+        <li>开盒、人肉搜索，或收集、拼接、公开他人身份信息；</li>
+        <li>通过身份证号码反查、核验、定位、跟踪特定个人；</li>
+        <li>非法获取、出售或向他人提供公民个人信息；</li>
+        <li>冒用他人身份办理注册、认证、开户、签约等；</li>
+        <li>实施诈骗、骚扰、催收、营销等未经同意的联系；</li>
+        <li>伪造、变造身份证件或相关证明材料；</li>
+        <li>其他违反《个人信息保护法》《居民身份证法》《刑法》等法律法规的行为。</li>
+      </ul>
+      <p class="consent-note">本工具只能匹配 6 位地址码，无法查询姓名、住址、手机号等信息；任何声称可以“查全套”的说法均与本工具无关。</p>
+    </div>
+    <div class="consent-foot">
+      <label class="consent-check">
+        <input type="checkbox" id="consentCheck">
+        <span>我已阅读并同意上述条款，承诺仅将本工具用于合法用途，不用于开盒或非法获取、解析他人信息。</span>
+      </label>
+      <div class="consent-actions">
+        <button class="consent-btn" type="button" id="consentBtn" disabled>同意并继续</button>
+      </div>
+      <p class="consent-foot-note">如不同意，请直接关闭本页面。</p>
+    </div>
   </div>
 </div>
-
 
 <header class="header">
   <div class="wrap header-inner">
@@ -115,6 +268,6 @@
   </div>
 </footer>
 
-<script src="consent.js"></script>
+<script src="consent.js?v=20261209b"></script>
 </body>
 </html>
