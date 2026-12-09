@@ -618,7 +618,7 @@ button{ font:inherit; color:inherit; }
 }
 .modal-badge svg{ width:18px; height:18px; }
 .modal-dialog[data-brand="wechat"] .modal-badge{ background:#e7f7ee; color:#07c160; }
-.modal-dialog[data-brand="qq"] .modal-badge{ background:#e6f4fd; color:#0ea5e9; }
+.modal-dialog[data-brand="qq"] .modal-badge{ background:#e6f4fd; color:#0a84c8; }
 .modal-titles{ flex:1; min-width:0; }
 .modal-titles h3{ font-size:15px; font-weight:600; line-height:1.3; }
 .modal-kicker{ margin-top:2px; font-size:12px; line-height:1.4; color:var(--ink-3); }
@@ -660,6 +660,11 @@ button{ font:inherit; color:inherit; }
   color:var(--ink-3);
   text-align:center;
 }
+
+
+.qr-btns .btn svg{ transition:color .16s ease; }
+#wechatBtn svg{ color:#07c160; }
+#qqBtn svg{ color:#0a84c8; }
 
 @media (max-width:640px){
   .wrap{ padding-left:16px; padding-right:16px; }
