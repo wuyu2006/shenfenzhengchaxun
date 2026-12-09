@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="身份证归属地查询的常见问题：地址码含义、查询方式、数据范围与隐私说明。">
+<title>常见问题 · 身份证归属地查询</title>
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header class="header">
+  <div class="wrap header-inner">
+    <a class="brand" href="index.html">
+      <span class="brand-mark" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M12 21s6.5-5.7 6.5-10.6a6.5 6.5 0 1 0-13 0C5.5 15.3 12 21 12 21Z"/><circle cx="12" cy="10.2" r="2.4"/>
+        </svg>
+      </span>
+      <span class="brand-name">身份证归属地查询</span>
+    </a>
+    <nav class="header-nav" aria-label="主导航">
+      <a href="index.html">查询</a>
+      <a href="faq.html" aria-current="page">常见问题</a>
+      <a href="about.html">关于</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap main">
+  <div class="page-head">
+    <h1>常见问题</h1>
+    <p>关于地址码、查询方式与数据范围的常见疑问</p>
+  </div>
+
+  <section class="card qa-card">
+    <article class="qa-item">
+      <h2>身份证前 6 位代表什么？</h2>
+      <p>前 6 位是地址码，对应首次申领身份证时户籍所在地的省、市、区县行政区划代码。它只表示行政区划，不包含出生日期、性别等个人信息。</p>
+    </article>
+
+    <article class="qa-item">
+      <h2>怎么查自己的前 6 位？</h2>
+      <p>有两种方式：一是在“按省市区查询”里依次选择省、市、区县，选定后自动给出 6 位地址码；二是在“按号码前缀查询”里直接输入已知的 1–6 位数字。</p>
+    </article>
+
+    <article class="qa-item">
+      <h2>输入几位数字才能查到？</h2>
+      <p>支持 1–6 位。位数越少结果越多：输入 1–5 位会列出所有以该前缀开头的地区，输入 6 位且精确匹配时直接显示对应地区。</p>
+    </article>
+
+    <article class="qa-item">
+      <h2>为什么同一个前缀会查出多个地区？</h2>
+      <p>行政区划会调整：撤县设区、改名、合并都会留下历史代码。同一段前缀在不同年份可能对应不同名称，列表会一并列出，可按代码选择。</p>
+    </article>
+
+    <article class="qa-item">
+      <h2>为什么查到的地名和现在看到的不一样？</h2>
+      <p>数据按公开的行政区划代码整理，保留了部分历史名称（如已撤销的区县）。它反映的是身份证签发时的区划，不一定等于今天的行政区划。</p>
+    </article>
+
+    <article class="qa-item">
+      <h2>数据准确吗？</h2>
+      <p>数据依据公开行政区划代码整理，共 3000 余条，覆盖 31 个省级行政区。仅用于地区查询参考，不作为身份核验、开户或法律依据。</p>
+    </article>
+
+    <article class="qa-item">
+      <h2>会记录我输入的号码吗？</h2>
+      <p>不会。所有匹配都在浏览器本地完成，号码不会上传到服务器，也不会被存储或用于统计。</p>
+    </article>
+
+    <article class="qa-item">
+      <h2>页面打不开或查询没有反应？</h2>
+      <p>页面需要与数据文件 <span class="mono">shuju.txt</span> 在同一目录下访问。若数据加载失败，刷新页面即可重试；仍失败时请检查网络或浏览器插件拦截。</p>
+    </article>
+  </section>
+</main>
+
+<footer class="footer">
+  <div class="wrap footer-inner">
+    <p>© 2025 身份证归属地查询工具</p>
+    <nav class="foot-links" aria-label="页脚导航">
+      <a href="index.html">查询</a>
+      <a href="faq.html">常见问题</a>
+      <a href="about.html">关于</a>
+    </nav>
+  </div>
+</footer>
+
+</body>
+</html>
