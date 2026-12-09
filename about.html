@@ -6,7 +6,7 @@
 <meta name="description" content="关于身份证归属地查询工具：数据说明、使用指南、隐私说明与联系方式。">
 <title>关于 · 身份证归属地查询</title>
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="style.css?v=20261209b">
+<link rel="stylesheet" href="style.css?v=20261209c">
 <style id="consent-style">
   #consentGate{
     position:fixed;
@@ -315,15 +315,27 @@
 </footer>
 
 <div class="modal hidden" id="imageModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
-  <div class="modal-dialog">
+  <div class="modal-dialog" id="modalDialog" data-brand="wechat">
     <div class="modal-head">
-      <h3 id="modalTitle">管理员二维码</h3>
+      <span class="modal-badge" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+          <rect x="3" y="3" width="7" height="7" rx="2"/>
+          <rect x="14" y="3" width="7" height="7" rx="2"/>
+          <rect x="3" y="14" width="7" height="7" rx="2"/>
+          <path d="M14 14h3v3h-3zM20 14v3M14 20h3M20 20v1"/>
+        </svg>
+      </span>
+      <div class="modal-titles">
+        <h3 id="modalTitle">管理员二维码</h3>
+        <p class="modal-kicker">扫码添加网站管理员，备注来意</p>
+      </div>
       <button class="modal-close" type="button" id="closeModal" aria-label="关闭">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg>
       </button>
     </div>
-    <img class="modal-img" id="modalImage" src="" alt="">
-    <p class="modal-desc" id="modalDescription"></p>
+    <div class="qr-frame">
+      <img class="modal-img" id="modalImage" src="" alt="">
+    </div>
   </div>
 </div>
 
@@ -332,26 +344,28 @@
   const modal = document.getElementById('imageModal');
   const modalImage = document.getElementById('modalImage');
   const modalTitle = document.getElementById('modalTitle');
-  const modalDescription = document.getElementById('modalDescription');
 
-  function openModal(title, src, desc){
+  const modalDialog = document.getElementById('modalDialog');
+  function openModal(title, src, brand){
+    modalDialog.setAttribute('data-brand', brand);
     modalTitle.textContent = title;
     modalImage.src = src;
     modalImage.alt = title;
-    modalDescription.textContent = desc;
     modal.classList.remove('hidden');
+    document.body.style.overflow = 'hidden';
     document.getElementById('closeModal').focus();
   }
   function closeModal(){
     modal.classList.add('hidden');
     modalImage.src = '';
+    document.body.style.overflow = '';
   }
 
   document.getElementById('wechatBtn').addEventListener('click', function(){
-    openModal('管理员微信', 'image/wechat.png', '扫描二维码添加网站管理员');
+    openModal('管理员微信', 'image/wechat.png', 'wechat');
   });
   document.getElementById('qqBtn').addEventListener('click', function(){
-    openModal('管理员 QQ', 'image/qq.png', '扫描二维码添加网站管理员');
+    openModal('管理员 QQ', 'image/qq.png', 'qq');
   });
   document.getElementById('closeModal').addEventListener('click', closeModal);
   modal.addEventListener('click', function(e){ if(e.target === modal) closeModal(); });
