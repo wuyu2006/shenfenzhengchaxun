@@ -582,18 +582,22 @@ button{ font:inherit; color:inherit; }
   align-items:center;
   justify-content:center;
   padding:24px;
-  background:rgba(12,14,18,.44);
-  -webkit-backdrop-filter:blur(4px) saturate(120%);
-  backdrop-filter:blur(4px) saturate(120%);
+  background:rgba(16,18,24,.18);
+  -webkit-backdrop-filter:blur(8px) saturate(120%);
+  backdrop-filter:blur(8px) saturate(120%);
   animation:modalFade .18s ease-out both;
 }
 .modal-dialog{
   width:100%;
   max-width:368px;
-  background:var(--surface);
-  border-radius:20px;
-  padding:18px 18px 16px;
-  box-shadow:0 24px 64px rgba(16,24,40,.24), 0 2px 8px rgba(16,24,40,.08);
+  background:rgba(255,255,255,.58);
+  border:1px solid rgba(255,255,255,.8);
+  border-radius:16px;
+  padding:20px;
+  box-shadow:0 24px 64px rgba(16,24,40,.2), 0 0 0 1px rgba(255,255,255,.22), inset 0 1px 0 rgba(255,255,255,.9);
+  -webkit-backdrop-filter:blur(32px) saturate(180%);
+  backdrop-filter:blur(32px) saturate(180%);
+  overflow:hidden;
   animation:modalRise .22s cubic-bezier(.2,.7,.3,1) both;
 }
 @keyframes modalFade{ from{opacity:0} to{opacity:1} }
@@ -602,7 +606,9 @@ button{ font:inherit; color:inherit; }
   display:flex;
   align-items:center;
   gap:10px;
-  margin-bottom:14px;
+  margin:-20px -20px 16px;
+  padding:18px 20px 15px;
+  border-bottom:1px solid rgba(255,255,255,.5);
 }
 .modal-badge{
   display:flex;
@@ -611,17 +617,17 @@ button{ font:inherit; color:inherit; }
   width:34px;
   height:34px;
   border-radius:10px;
-  background:var(--surface-sunken);
-  color:var(--ink-2);
+  background:#fff;
+  border:1px solid rgba(255,255,255,.9);
+  color:#4c525e;
   flex:none;
-  transition:background .16s ease, color .16s ease;
 }
 .modal-badge svg{ width:18px; height:18px; }
-.modal-dialog[data-brand="wechat"] .modal-badge{ background:#e7f7ee; color:#07c160; }
-.modal-dialog[data-brand="qq"] .modal-badge{ background:#e6f4fd; color:#0a84c8; }
+.modal-dialog[data-brand="wechat"] .modal-badge{ color:#07984c; }
+.modal-dialog[data-brand="qq"] .modal-badge{ color:#0b8fd0; }
 .modal-titles{ flex:1; min-width:0; }
-.modal-titles h3{ font-size:15px; font-weight:600; line-height:1.3; }
-.modal-kicker{ margin-top:2px; font-size:12px; line-height:1.4; color:var(--ink-3); }
+.modal-titles h3{ font-size:16px; font-weight:600; line-height:1.3; color:#15181d; }
+.modal-kicker{ margin-top:2px; font-size:12px; line-height:1.4; color:#4c525e; }
 .modal-close{
   display:flex;
   align-items:center;
@@ -632,35 +638,27 @@ button{ font:inherit; color:inherit; }
   border:none;
   border-radius:50%;
   background:transparent;
-  color:var(--ink-3);
+  color:#5b616d;
   cursor:pointer;
   flex:none;
   transition:background .16s ease, color .16s ease;
 }
-.modal-close:hover{ background:var(--surface-sunken); color:var(--ink); }
-.modal-close:focus-visible{ outline:2px solid var(--accent); outline-offset:2px; }
+.modal-close:hover{ background:rgba(21,24,29,.07); color:#15181d; }
+.modal-close:focus-visible{ outline:2px solid #2563eb; outline-offset:2px; }
 .modal-close svg{ width:15px; height:15px; }
 .qr-frame{
   padding:8px;
-  background:var(--surface-sunken);
-  border:1px solid var(--line);
-  border-radius:16px;
+  background:#fff;
+  border:1px solid rgba(255,255,255,.9);
+  border-radius:14px;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.6);
 }
 .modal-img{
   display:block;
   width:100%;
   height:auto;
-  border-radius:9px;
-  background:#fff;
+  border-radius:8px;
 }
-.modal-desc{
-  margin-top:12px;
-  font-size:12px;
-  line-height:1.6;
-  color:var(--ink-3);
-  text-align:center;
-}
-
 
 .qr-btns .btn svg{ transition:color .16s ease; }
 #wechatBtn svg{ color:#07c160; }
