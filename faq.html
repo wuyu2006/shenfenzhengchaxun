@@ -10,6 +10,33 @@
 </head>
 <body>
 
+<div class="consent" id="consentGate" role="dialog" aria-modal="true" aria-labelledby="consentTitle" aria-describedby="consentLead">
+  <div class="consent-dialog">
+    <h2 id="consentTitle">使用前告知</h2>
+    <p class="consent-lead" id="consentLead">本工具只依据公开的行政区划代码返回地区名称，不提供任何个人身份信息查询。继续使用前，请确认你已阅读并同意以下条款。</p>
+    <p class="consent-sub">禁止将本工具用于以下行为：</p>
+    <ul class="consent-list">
+      <li>开盒、人肉搜索，或收集、拼接、公开他人身份信息；</li>
+      <li>通过身份证号码反查、核验、定位、跟踪特定个人；</li>
+      <li>非法获取、出售或向他人提供公民个人信息；</li>
+      <li>冒用他人身份办理注册、认证、开户、签约等；</li>
+      <li>实施诈骗、骚扰、催收、营销等未经同意的联系；</li>
+      <li>伪造、变造身份证件或相关证明材料；</li>
+      <li>其他违反《个人信息保护法》《居民身份证法》《刑法》等法律法规的行为。</li>
+    </ul>
+    <p class="consent-note">本工具只能匹配 6 位地址码，无法查询姓名、住址、手机号等信息；任何声称可以“查全套”的说法均与本工具无关。</p>
+    <label class="consent-check">
+      <input type="checkbox" id="consentCheck">
+      <span>我已阅读并同意上述条款，承诺仅将本工具用于合法用途，不用于开盒或非法获取、解析他人信息。</span>
+    </label>
+    <div class="consent-actions">
+      <button class="btn btn-primary" type="button" id="consentBtn" disabled>同意并继续</button>
+    </div>
+    <p class="consent-foot">如不同意，请直接关闭本页面。</p>
+  </div>
+</div>
+
+
 <header class="header">
   <div class="wrap header-inner">
     <a class="brand" href="index.html">
@@ -88,5 +115,6 @@
   </div>
 </footer>
 
+<script src="consent.js"></script>
 </body>
 </html>
